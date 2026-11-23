@@ -1,0 +1,45 @@
+{
+  "_doc": "Shared by ios-orchestrator, ios-review-loop (gate.py) and ios-time-guard. Empty strings mean 'detect'. Commit this file.",
+  "commands": {
+    "build": "",
+    "test": "",
+    "lint": "",
+    "lint_fix": "",
+    "format": "",
+    "format_check": "",
+    "extra": []
+  },
+  "review": {
+    "base": "",
+    "areas": {}
+  },
+  "orchestrator": {
+    "max_parallel": 3,
+    "implementer_model": "inherit",
+    "reviewer_model": "inherit",
+    "headless_permission_mode": "acceptEdits",
+    "headless_model": "",
+    "headless_max_turns": 200,
+    "headless_allowed_tools": [
+      "Read", "Edit", "Write", "Grep", "Glob",
+      "Bash(git *)", "Bash(swift *)", "Bash(xcodebuild *)", "Bash(xcrun *)", "Bash(python3 *)",
+      "Bash(./scripts/*)", "Bash(swiftlint *)", "Bash(swiftformat *)", "Bash(ls *)", "Bash(cat *)",
+      "Bash(mkdir *)", "Bash(test *)"
+    ]
+  },
+  "time_guard": {
+    "budget_minutes": 45,
+    "warn_at": [0.5, 0.75, 0.9],
+    "grace": 0.15,
+    "mode": "enforce",
+    "reread_limit": 3,
+    "search_repeat_limit": 3,
+    "same_error_limit": 2,
+    "no_edit_minutes": 12,
+    "no_edit_calls": 30,
+    "slow_build_seconds": 150,
+    "slow_test_seconds": 240,
+    "slow_command_seconds": 120,
+    "stuck_signals_to_escalate": 3
+  }
+}

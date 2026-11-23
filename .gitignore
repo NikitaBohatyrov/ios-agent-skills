@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Swift Package Manager build products (templates are built in place when testing them)
+.build/
+.swiftpm/
+
+# Python
+__pycache__/
+*.pyc
+
+# Agent run state, if a skill is ever exercised inside this repo
+.agents/runs/
+.agents/time/
+.agents/logs/
+.claude/worktrees/

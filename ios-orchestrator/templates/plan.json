@@ -1,0 +1,49 @@
+{
+  "run": "{{RUN}}",
+  "feature": "<fill: feature name>",
+  "feature_branch": "feature/{{SLUG}}",
+  "max_parallel": 3,
+  "deadline": null,
+  "freeze_at": 0.75,
+  "criteria": {
+    "AC1": "<fill: copied from feature.md>",
+    "AC2": "<fill>"
+  },
+  "streams": [
+    {
+      "id": "contract",
+      "wave": 0,
+      "size": "S",
+      "priority": "must",
+      "budget_minutes": 25,
+      "goal": "<fill: domain models, repository protocol, fixtures/mocks, so wave 1 streams build against a fixed contract>",
+      "owns": ["App/Domain/<fill>/**", "App/PreviewSupport/<fill>*.swift"],
+      "reads": ["App/Domain/Item.swift"],
+      "depends_on": [],
+      "criteria": ["AC1"],
+      "mirror": "App/Domain/Repositories/ItemRepository.swift",
+      "approach": "<fill>",
+      "verify": ["swift test --package-path Packages/AppCore --filter <fill>"],
+      "review_loops": 1,
+      "notes": ""
+    },
+    {
+      "id": "list-screen",
+      "wave": 1,
+      "size": "M",
+      "priority": "must",
+      "budget_minutes": 50,
+      "goal": "<fill>",
+      "owns": ["App/Features/<fill>/List/**", "AppTests/Features/<fill>/List/**"],
+      "reads": [],
+      "depends_on": ["contract"],
+      "criteria": ["AC2"],
+      "mirror": "App/Features/<existing>/List/",
+      "approach": "",
+      "verify": [],
+      "review_loops": 2,
+      "out_of_scope": ["App/AppContainer.swift (the integration stream wires dependencies)"],
+      "notes": ""
+    }
+  ]
+}

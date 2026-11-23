@@ -1,0 +1,18 @@
+# MobileBuildMCP (formerly XcodeBuildMCP) project config - written by ios-project-setup/scripts/bootstrap.sh.
+# Machine-specific (absolute paths): git-ignored; each developer's bootstrap run writes their own.
+# Restart the Claude Code session after editing.
+schemaVersion: 1
+enabledWorkflows:
+  - simulator
+  - simulator-management
+  - ui-automation
+  - project-discovery
+  - debugging
+  - coverage
+sessionDefaults:
+  {{CONTAINER_KEY}}: "{{CONTAINER_ABS}}"
+  scheme: "{{SCHEME}}"
+  configuration: Debug
+  simulatorName: "{{SIM_NAME}}"
+  bundleId: "{{BUNDLE_ID}}"
+  derivedDataPath: "{{DERIVED}}"
