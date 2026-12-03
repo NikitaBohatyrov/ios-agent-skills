@@ -78,7 +78,8 @@ Working to a fixed time box (hackathon, demo, prototype, timed assignment)? Use 
 ## Install
 
 ```bash
-# unzip or clone into a permanent folder first (installs are symlinks into it)
+# clone into a permanent folder first (installs are symlinks into it)
+git clone https://github.com/NikitaBohatyrov/ios-agent-skills.git ~/Developer/ios-agent-skills
 cd ~/Developer/ios-agent-skills
 
 ./install.sh                       # every project: symlinks into ~/.claude/skills
