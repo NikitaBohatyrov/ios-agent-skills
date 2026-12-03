@@ -86,6 +86,7 @@ class ReviewLoop(TempRepo):
         self.assertIn("Features/Orders", out["areas"])
         self.assertIn("concurrency", out["risks"])
 
+    @unittest.skipUnless(shutil.which("swiftlint"), "swiftlint not installed (the gate only plans lint when it is)")
     def test_gate_detects_swiftlint(self):
         out = run([PY, script("ios-review-loop", "gate.py"), "detect"], cwd=self.repo).stdout
         self.assertRegex(out, r"(?m)^lint\s+swiftlint")

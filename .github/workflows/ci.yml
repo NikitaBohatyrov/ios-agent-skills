@@ -10,7 +10,7 @@ jobs:
     name: Scripts and skill folders
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Smoke tests (frontmatter, shell syntax, script --help, review loop, orchestrator, architecture, headless, time guard)
         run: python3 -m unittest discover -s tests -v
 
@@ -18,7 +18,7 @@ jobs:
     name: Headless template journeys
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: swift --version
       - name: swift test
         run: swift test --package-path ios-headless-cli/templates/AppCore
